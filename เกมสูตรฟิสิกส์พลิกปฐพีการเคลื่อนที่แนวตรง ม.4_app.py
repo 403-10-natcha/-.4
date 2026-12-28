@@ -276,6 +276,7 @@ function checkAnswer(i) {
         document.getElementById("message").textContent =
             "🎉 ถูกต้อง! +10 คะแนน +10 เหรียญ";
     } else {
+        happiness -= 10;
         document.getElementById("message").textContent =
             "❌ ยังไม่ถูกนะ คำตอบที่ถูกคือ " +
             q.a[q.c] + " — " + q.e;
@@ -350,7 +351,7 @@ function resetGame() {
 
     coins = 0;
     score = 0;
-    happiness = 50;
+    happiness = 0;
     localStorage.removeItem("physicsCoins");
     localStorage.removeItem("physicsScore");
     localStorage.removeItem("physicsHappy");
