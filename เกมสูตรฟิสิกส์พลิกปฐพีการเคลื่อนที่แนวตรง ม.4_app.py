@@ -225,7 +225,7 @@ e:"สมการการกระจัดคือ s = ut + ½at²"
 
 let coins = Number(localStorage.getItem("physicsCoins") || 0);
 let score = Number(localStorage.getItem("physicsScore") || 0);
-let happiness = Number(localStorage.getItem("physicsHappy") || 50);
+let happiness = Number(localStorage.getItem("physicsHappy") || 0);
 let current = 0;
 let answered = false;
 
