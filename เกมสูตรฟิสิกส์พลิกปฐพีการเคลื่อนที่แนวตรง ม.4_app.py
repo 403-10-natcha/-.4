@@ -115,7 +115,7 @@ button:hover { background: #a64d91; }
 
     <div class="info">
         <div>🪙 เหรียญ: <span id="coins">0</span></div>
-        <div>❤️ ความสุข: <span id="happiness">0</span>/100</div>
+        <div>❤️ ความสุข: <span id="happiness">0</span></100</div>
         <div>⭐ คะแนน: <span id="score">0</span></div>
     </div>
 </div>
