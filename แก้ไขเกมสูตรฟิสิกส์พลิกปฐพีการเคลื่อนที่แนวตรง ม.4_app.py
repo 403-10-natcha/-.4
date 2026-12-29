@@ -238,7 +238,7 @@ button:disabled {
     <div class="right-panel">
         <h2>📚 แบบทดสอบฟิสิกส์</h2>
 
-        <div id="timer">⏱️ 02:00</div>
+        <div id="timer">⏱️ 01:00</div>
 
         <button class="start-btn"
             id="startBtn"
