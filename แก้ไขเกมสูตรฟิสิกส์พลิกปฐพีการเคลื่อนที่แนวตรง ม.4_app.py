@@ -1,4 +1,3 @@
-
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -471,7 +470,10 @@ function showQuestion() {
     document.getElementById("message").textContent = "";
 
     document.getElementById("nextBtn").style.display = "none";
-    document.getElementById("revealBtn").style.display = "none";
+    const revealBtn = document.getElementById("revealBtn");
+    revealBtn.style.display = "none";
+    revealBtn.disabled = false;
+    revealBtn.textContent = "💡 ดูเฉลย (10 เหรียญ)";
 
     const area = document.getElementById("answers");
     area.innerHTML = "";
@@ -739,3 +741,9 @@ function resetGame() {
     updateTimer();
 }
 
+</script>
+</body>
+</html>
+"""
+
+components.html(game, height=2200, scrolling=True)
