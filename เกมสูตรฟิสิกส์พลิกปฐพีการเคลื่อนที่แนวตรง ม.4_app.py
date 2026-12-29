@@ -3,7 +3,7 @@ import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="เกมสูตรฟิสิกส์พลิกปฐพี",
-    page_icon="🐱",
+    page_icon="😿",
     layout="wide"
 )
 
@@ -109,8 +109,9 @@ button:hover { background: #a64d91; }
     <h2 style="text-align:center">
         🐾 ยินดีต้อนรับสู่โลกของมะลิ
     </h2>
-    <div class="cat" id="cat">🐱</div>
-    <h2 style="text-align:center" id="catName">มะลิ</h2>
+    <div class="cat" id="cat">😿</div>
+    <div>วิธีเล่น: <span id="howtoplay">ตอบคำถามเพื่อหาเงินมาซื้อของกินให้มะลิ ตอบคำถามถูก 1 ข้อ จะได้รับเหรียญ 10 เหรียญ และคะแนน 10 คะแนน ตอบคำถามผิด 1 ข้อ ความสุขของแมวจะลดลง 10 หน่วย และคะแนนไม่เพิ่มไม่ลด</span></div>
+    <h2 style="text-align:center" id="catName">มะลิหิวมาก</h2>
     <p style="text-align:center" id="catMood">มะลิกำลังรอเล่นกับคุณ!</p>
 
     <div class="info">
@@ -135,9 +136,9 @@ button:hover { background: #a64d91; }
 <div class="card">
     <h2>🍖 ร้านอาหารของมะลิ</h2>
     <p>นำเหรียญที่ได้จากการตอบคำถามมาแลกอาหารให้แมว</p>
-    <button onclick="feed(5)">🥛 นม (5 เหรียญ)</button>
-    <button onclick="feed(10)">🐟 ปลา (10 เหรียญ)</button>
-    <button onclick="feed(20)">🍗 ไก่ (20 เหรียญ)</button>
+    <button onclick="feed(5)">🥛 ซื้อนมให้มะลิ (5 เหรียญ)</button>
+    <button onclick="feed(10)">🐟 ซื้อปลาให้มะลิ (10 เหรียญ)</button>
+    <button onclick="feed(20)">🍗 ซื้อไก่ให้มะลิ (20 เหรียญ)</button>
     <p id="feedMessage"></p>
 </div>
 
@@ -359,7 +360,7 @@ function resetGame() {
     update();
     restartQuiz();
 
-    document.getElementById("cat").textContent = "🐱";
+    document.getElementById("cat").textContent = "😿";
     document.getElementById("catMood").textContent =
         "มะลิกำลังรอเล่นกับคุณ!";
     document.getElementById("feedMessage").textContent =
