@@ -215,7 +215,7 @@ button:disabled {
 
         <p>1. กดปุ่มเริ่มทำแบบทดสอบเพื่อเริ่มเกม</p>
 
-        <p>2. มีเวลา 2 นาทีในการทำแบบทดสอบทั้งหมด 10 ข้อ</p>
+        <p>2. มีเวลา 1 นาทีในการทำแบบทดสอบทั้งหมด 10 ข้อ</p>
 
         <p>3. ตอบถูก 1 ข้อ รับ 10 คะแนน และ 10 เหรียญ</p>
 
@@ -238,7 +238,7 @@ button:disabled {
     <div class="right-panel">
         <h2>📚 แบบทดสอบฟิสิกส์</h2>
 
-        <div id="timer">⏱️ 02:00</div>
+        <div id="timer">⏱️ 01:00</div>
 
         <button class="start-btn"
             id="startBtn"
@@ -397,7 +397,7 @@ let current = 0;
 let answered = false;
 let quizStarted = false;
 let quizEnded = false;
-let timer = 120;
+let timer = 60;
 let timerInterval = null;
 let lastWasCorrect = false;
 let catTimeout = null;
@@ -430,7 +430,7 @@ function startQuiz() {
     clearInterval(timerInterval);
 
     current = 0;
-    timer = 120;
+    timer = 60;
     answered = false;
     quizStarted = true;
     quizEnded = false;
@@ -671,32 +671,57 @@ function feed(price, foodName, emoji) {
     }, 2000);
 }
 
+
 function resetGame() {
 
-    if (!confirm("ต้องการรีเซ็ตข้อมูลเกมทั้งหมดหรือไม่?")) return;
-
+    // หยุดตัวจับเวลาและเวลาการแสดงหน้าแมว
     clearInterval(timerInterval);
     clearTimeout(catTimeout);
 
+    // รีเซ็ตข้อมูลทั้งหมด
     coins = 0;
     score = 0;
     happiness = 0;
-    localStorage.removeItem("physicsCoins");
-    localStorage.removeItem("physicsScore");
-    localStorage.removeItem("physicsHappy");
 
     current = 0;
     answered = false;
     quizStarted = false;
     quizEnded = false;
+    lastWasCorrect = false;
     timer = 60;
 
+    // ล้างข้อมูลที่บันทึกไว้
+    localStorage.removeItem("physicsCoins");
+    localStorage.removeItem("physicsScore");
+    localStorage.removeItem("physicsHappy");
+
+    // อัปเดตข้อมูลใหม่
+    update();
+    updateTimer();
+
+    // ซ่อนแบบทดสอบ
     document.getElementById("quizArea").style.display = "none";
 
-    document.getElementById("startBtn").disabled = false;
-    document.getElementById("startBtn").textContent =
-        "▶ เริ่มทำแบบทดสอบ";
+    // คืนค่าปุ่มเริ่มเกม
+    const startBtn = document.getElementById("startBtn");
+    startBtn.disabled = false;
+    startBtn.textContent = "▶ เริ่มทำแบบทดสอบ";
 
+    // รีเซ็ตหน้าคำถาม
+    document.getElementById("question").textContent = "";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("progress").textContent = "ข้อที่ 1 / 10";
+    document.getElementById("message").textContent = "";
+
+    // รีเซ็ตปุ่มเฉลยและปุ่มถัดไป
+    document.getElementById("nextBtn").style.display = "none";
+
+    const revealBtn = document.getElementById("revealBtn");
+    revealBtn.style.display = "none";
+    revealBtn.disabled = false;
+    revealBtn.textContent = "💡 ดูเฉลย (10 เหรียญ)";
+
+    // รีเซ็ตแมว
     document.getElementById("cat").textContent = "😿";
 
     document.getElementById("catName").textContent =
@@ -705,19 +730,11 @@ function resetGame() {
     document.getElementById("catMood").textContent =
         "มะลิกำลังรอเล่นกับคุณ!";
 
+    // รีเซ็ตข้อความร้านอาหาร
     document.getElementById("feedMessage").textContent =
-        "เริ่มต้นใหม่แล้ว!";
+        "เริ่มต้นใหม่แล้ว! มะลิกำลังรอคุณอยู่ 🐱";
 
+    // รีเซ็ตข้อความเวลาและข้อมูล
     update();
     updateTimer();
 }
-
-update();
-updateTimer();
-
-</script>
-</body>
-</html>
-"""
-
-components.html(game, height=2200, scrolling=True)
