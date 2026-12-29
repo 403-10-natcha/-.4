@@ -681,7 +681,6 @@ function resetGame() {
     coins = 0;
     score = 0;
     happiness = 0;
-
     localStorage.removeItem("physicsCoins");
     localStorage.removeItem("physicsScore");
     localStorage.removeItem("physicsHappy");
@@ -690,7 +689,7 @@ function resetGame() {
     answered = false;
     quizStarted = false;
     quizEnded = false;
-    timer = 120;
+    timer = 60;
 
     document.getElementById("quizArea").style.display = "none";
 
