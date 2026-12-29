@@ -513,7 +513,7 @@ function checkAnswer(i) {
 
         lastWasCorrect = false;
 
-        happiness = Math.max(0, happiness - 10);
+        happiness -= 10;
 
         document.getElementById("message").textContent =
             "❌ คำตอบไม่ถูกต้อง! ความสุขของมะลิลดลง 10 หน่วย";
