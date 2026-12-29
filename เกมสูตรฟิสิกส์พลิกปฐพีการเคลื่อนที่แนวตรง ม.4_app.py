@@ -133,6 +133,7 @@ button:hover { background: #a64d91; }
         ข้อต่อไป ➜
     </button>
     <button onclick="restartQuiz()">เริ่มทำแบบทดสอบใหม่</button>
+    <button onclick="answer()">จ่าย 10 เหรียญ เพื่อเฉลย</button>
 </div>
 
 <div class="card">
