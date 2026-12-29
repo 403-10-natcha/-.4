@@ -350,31 +350,70 @@ function feed(price) {
     update();
 }
 
-function resetGame() {
-    if (!confirm("ต้องการรีเซ็ตข้อมูลเกมทั้งหมดหรือไม่?")) return;
 
+function resetGame() {
+
+    // หยุดตัวจับเวลาและเวลาการแสดงหน้าแมว
+    clearInterval(timerInterval);
+    clearTimeout(catTimeout);
+
+    // รีเซ็ตข้อมูลทั้งหมด
     coins = 0;
     score = 0;
     happiness = 0;
+
+    current = 0;
+    answered = false;
+    quizStarted = false;
+    quizEnded = false;
+    lastWasCorrect = false;
+    timer = 60;
+
+    // ล้างข้อมูลที่บันทึกไว้
     localStorage.removeItem("physicsCoins");
     localStorage.removeItem("physicsScore");
     localStorage.removeItem("physicsHappy");
 
+    // อัปเดตข้อมูลใหม่
     update();
-    restartQuiz();
+    updateTimer();
 
+    // ซ่อนแบบทดสอบ
+    document.getElementById("quizArea").style.display = "none";
+
+    // คืนค่าปุ่มเริ่มเกม
+    const startBtn = document.getElementById("startBtn");
+    startBtn.disabled = false;
+    startBtn.textContent = "▶ เริ่มทำแบบทดสอบ";
+
+    // รีเซ็ตหน้าคำถาม
+    document.getElementById("question").textContent = "";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("progress").textContent = "ข้อที่ 1 / 10";
+    document.getElementById("message").textContent = "";
+
+    // รีเซ็ตปุ่มเฉลยและปุ่มถัดไป
+    document.getElementById("nextBtn").style.display = "none";
+
+    const revealBtn = document.getElementById("revealBtn");
+    revealBtn.style.display = "none";
+    revealBtn.disabled = false;
+    revealBtn.textContent = "💡 ดูเฉลย (10 เหรียญ)";
+
+    // รีเซ็ตแมว
     document.getElementById("cat").textContent = "😿";
+
+    document.getElementById("catName").textContent =
+        "มะลิหิวมาก";
+
     document.getElementById("catMood").textContent =
         "มะลิกำลังรอเล่นกับคุณ!";
+
+    // รีเซ็ตข้อความร้านอาหาร
     document.getElementById("feedMessage").textContent =
-        "เริ่มต้นใหม่แล้ว!";
+        "เริ่มต้นใหม่แล้ว! มะลิกำลังรอคุณอยู่ 🐱";
+
+    // รีเซ็ตข้อความเวลาและข้อมูล
+    update();
+    updateTimer();
 }
-
-update();
-showQuestion();
-</script>
-</body>
-</html>
-"""
-
-components.html(game, height=1800, scrolling=True)
